@@ -2,7 +2,7 @@
 
 > Dust to Cosmos is a 3D space exploration app by SnapWorks Lab for iPhone and iPad. Explore connected worlds, compare their sizes, and read the evidence behind real discoveries. Source labels distinguish observations, reconstructions and modeled imagery.
 
-Updated: 2026-11-09. Version 3.2 is upcoming; the App Store link opens the currently published version (3.1.1).
+Updated: 2026-11-16. Version 3.2 is available on the App Store (current published version: 3.2).
 
 ## Official pages
 - [English](https://dust2cosmos.com/)
@@ -16,7 +16,7 @@ Updated: 2026-11-09. Version 3.2 is upcoming; the App Store link opens the curre
 Dust to Cosmos: Space Explorer is a 3D space exploration app for iPhone and iPad, made by SnapWorks Lab. Explore connected planets, moons, stars, black holes and deep-sky objects, relive real missions from Apollo 11 to Mars, and read the scientific sources behind them.
 
 ### Is Dust to Cosmos 3.2 available now?
-3.2 is being prepared for the App Store. The App Store link opens the currently published version, and the space experiences arrive when 3.2 is released. Images in the 3.2 section were rendered by the 3.2 build.
+Yes. Version 3.2 is available on the App Store with twenty space experiences. Start with free previews and continue Pro experiences with a one-time purchase. Images in the 3.2 section were rendered by the 3.2 build.
 
 ### Is the Apollo 11 landing really free?
 Yes. The Apollo 11 landing is free from undocking to “The Eagle has landed,” and leads into a free preview of the walk at Tranquility Base. The other 19 experiences open as free previews up to their first big moment, and Pro continues them.

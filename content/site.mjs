@@ -2,11 +2,11 @@
 export const site = {
   "origin": "https://dust2cosmos.com",
   "appStore": "https://apps.apple.com/us/app/dust-to-cosmos-space-explorer/id6760629100",
-  "updated": "2026-11-09",
+  "updated": "2026-11-16",
   "release": {
     "version": "3.2",
-    "status": "upcoming",
-    "current": "3.1.1"
+    "status": "available",
+    "current": "3.2"
   },
   "featuring": {
     "title": "Best New Apps and Updates",
@@ -35,12 +35,12 @@ export const locales = {
     "store": "View on the App Store",
     "storeShort": "Get the app",
     "download": "Download the current version",
-    "release": "3.2 · Coming soon",
+    "release": "3.2 · Available now",
     "heroTitle": "Dust to Cosmos",
     "heroLead": "Land on the Moon. Float above Earth. Walk on Mars.",
     "heroText": "A 3D universe for iPhone and iPad, with space experiences built from real missions, voices and terrain. Start with the Apollo 11 landing, free.",
     "discover": "See what’s new in 3.2",
-    "heroNote": "3.2 is coming to the App Store. Start exploring with the current version today.",
+    "heroNote": "3.2 is available on the App Store. Explore twenty space experiences today.",
     "heroAlt": "Cinematic concept artwork of Earth, with the Pacific Ocean and a thin blue atmosphere against deep black space",
     "earthAlt": "Earth with detailed clouds and a thin blue atmosphere, rendered from the same scene as the rotating globe",
     "devicesAlt": "Actual Dust to Cosmos app screens on iPhone and iPad",
@@ -237,7 +237,7 @@ export const locales = {
       ],
       [
         "Is Dust to Cosmos 3.2 available now?",
-        "3.2 is being prepared for the App Store. The App Store link opens the currently published version, and the space experiences arrive when 3.2 is released. Images in the 3.2 section were rendered by the 3.2 build."
+        "Yes. Version 3.2 is available on the App Store with twenty space experiences. Start with free previews and continue Pro experiences with a one-time purchase. Images in the 3.2 section were rendered by the 3.2 build."
       ],
       [
         "Is the Apollo 11 landing really free?",
@@ -265,7 +265,7 @@ export const locales = {
       ]
     ],
     "finalTitle": "The universe is already in your hands.",
-    "finalText": "Start exploring today. Twenty space experiences arrive with 3.2.",
+    "finalText": "Start exploring today. Twenty space experiences are ready in 3.2.",
     "footerText": "Made with curiosity by SnapWorks Lab.",
     "privacy": "Privacy",
     "support": "Support",
@@ -321,12 +321,12 @@ export const locales = {
     "store": "App Store에서 보기",
     "storeShort": "앱 다운로드",
     "download": "현재 버전 다운로드",
-    "release": "3.2 · 출시 예정",
+    "release": "3.2 · 지금 이용 가능",
     "heroTitle": "우주먼지",
     "heroLead": "달에 내리고, 지구 위를 떠다니고, 화성을 걸어 보세요.",
     "heroText": "실제 임무의 교신과 지형으로 만든 우주 체험이 손끝의 3D 우주에서 펼쳐집니다. 아폴로 11호 착륙부터 무료로 시작하세요.",
     "discover": "3.2 새 기능 보기",
-    "heroNote": "3.2는 곧 App Store에 나와요. 지금은 현재 버전으로 탐험을 시작할 수 있어요.",
+    "heroNote": "3.2를 App Store에서 만나보세요. 우주 체험 20가지를 지금 시작할 수 있어요.",
     "heroAlt": "검은 우주를 배경으로 태평양과 얇은 푸른 대기가 드러나는 지구의 시네마틱 콘셉트 이미지",
     "earthAlt": "자전하는 3D 장면과 같은 구름과 푸른 대기를 담은 지구의 첫 프레임",
     "devicesAlt": "우주먼지의 실제 iPhone 세로 화면과 iPad 가로 화면",
@@ -523,7 +523,7 @@ export const locales = {
       ],
       [
         "3.2는 지금 사용할 수 있나요?",
-        "3.2는 App Store 출시를 준비하고 있어요. 이 페이지의 App Store 링크는 현재 공개된 버전을 열고, 우주 체험은 3.2가 나오면 함께 제공됩니다. 3.2 소개의 이미지는 3.2 빌드에서 앱이 직접 렌더한 화면이에요."
+        "네. 우주 체험 20가지가 담긴 3.2를 App Store에서 이용할 수 있어요. 무료 미리보기로 시작하고, 한 번의 Pro 구매로 Pro 체험을 이어서 즐기세요. 3.2 소개의 이미지는 3.2 빌드에서 앱이 직접 렌더한 화면이에요."
       ],
       [
         "아폴로 11호 달 착륙은 정말 무료인가요?",
@@ -551,7 +551,7 @@ export const locales = {
       ]
     ],
     "finalTitle": "이제, 당신의 우주를 만나세요.",
-    "finalText": "오늘 탐험을 시작하세요. 3.2에서 우주 체험 20가지가 이어집니다.",
+    "finalText": "오늘 탐험을 시작하세요. 3.2의 우주 체험 20가지가 기다립니다.",
     "footerText": "SnapWorks Lab이 호기심으로 만듭니다.",
     "privacy": "개인정보 처리",
     "support": "고객 지원",

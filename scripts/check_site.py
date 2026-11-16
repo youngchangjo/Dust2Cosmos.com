@@ -100,7 +100,7 @@ for route, doc in docs.items():
         text = ' '.join(doc.text)
         for term in ['3.2', 'iPhone', 'iPad', 'Pro', '109', '24', 'Best New Apps and Updates']:
             check(term in text, route + ': meaningful static content ' + term)
-        check(('Coming soon' if lang == 'en' else '출시 예정') in text, route + ': visible upcoming status')
+        check(('Available now' if lang == 'en' else '지금 이용 가능') in text, route + ': visible available status')
         check(('Actual' if lang == 'en' else '실제 앱 화면') in text, route + ': actual native capture disclosure')
         check('18 documentaries' not in text and '18편' not in text, route + ': withdrawn Cinema absent')
         check('120 FPS' in text and '30/60' in text if lang == 'en' else '120 FPS' in text and '30·60' in text, route + ': current Pro Motion boundary')
