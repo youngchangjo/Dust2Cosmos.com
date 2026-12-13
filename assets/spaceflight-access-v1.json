@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "3.2 free/Pro boundary, as with the documentaries: the Apollo 11 landing is free, the other experiences are Pro. Values: free, pro, dailyOnce, dailyMinutes:N. An unlisted experience uses the app's bundled rule (Pro).",
+  "note": "3.2 free/Pro boundary, as with the documentaries: the Apollo 11 landing is free, the other experiences are Pro. 3.3 adds the asteroid nudge, free in full. Values: free, pro, dailyOnce, dailyMinutes:N. An unlisted experience uses the app's bundled rule.",
   "access": {
     "moonLanding": "free",
     "moonWalk": "pro",
@@ -21,6 +21,18 @@
     "venera": "pro",
     "tagBennu": "pro",
     "philae": "pro",
-    "jump": "pro"
+    "jump": "pro",
+    "slowTime": "pro",
+    "marsAlone": "pro",
+    "debrisStorm": "pro",
+    "asteroidNudge": "free",
+    "moonCloser": "pro",
+    "nearLight": "pro",
+    "cannonMoon": "pro",
+    "apollo13": "pro",
+    "spaceSweeper": "pro",
+    "solarStorm": "pro",
+    "spinningStation": "pro",
+    "tinyAsteroid": "pro"
   }
 }

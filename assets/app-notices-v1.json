@@ -163,6 +163,79 @@
      "pt-BR": "Ver o Pro"
     }
    }
+  },
+  {
+   "id": "scenes-33-2026-11",
+   "group": "scenes-33",
+   "startsAt": "2026-11-20T00:00:00Z",
+   "endsAt": "2099-12-31T15:00:00Z",
+   "minimumAppVersion": "3.3",
+   "audience": "all",
+   "art": "experiences",
+   "highlights": [
+    "asteroidNudge",
+    "apollo13",
+    "slowTime",
+    "solarStorm"
+   ],
+   "label": {
+    "ko": "3.3 업데이트",
+    "en": "New in 3.3",
+    "ja": "3.3の新機能",
+    "zh-Hans": "3.3 新功能",
+    "zh-Hant": "3.3 新功能",
+    "es-MX": "Novedades de 3.3",
+    "de": "Neu in 3.3",
+    "fr": "Nouveautés 3.3",
+    "pt-BR": "Novidades da 3.3"
+   },
+   "title": {
+    "ko": "그 장면, 진짜라면",
+    "en": "If that scene were real",
+    "ja": "あの場面が本当なら",
+    "zh-Hans": "如果那个场景是真的",
+    "zh-Hant": "如果那個場景是真的",
+    "es-MX": "Si esa escena fuera real",
+    "de": "Wenn diese Szene echt wäre",
+    "fr": "Si cette scène était réelle",
+    "pt-BR": "Se aquela cena fosse real"
+   },
+   "body": {
+    "ko": "영화·드라마·소설에서 본 우주 장면 열두 편을 실제 물리로 다시 겪어 봐요. 끝에는 진짜였는지 판정해요. 소행성 진로 바꾸기는 끝까지 무료이고, 다른 장면은 10초씩 무료로 맛볼 수 있어요. 장면을 누르면 시작해요.",
+    "en": "Twelve space scenes you know from films, series and novels, played on real physics, each ending with a verdict: true or not. Nudge an asteroid is free in full, and every other scene gives you a free 10-second taste. Tap a scene to begin.",
+    "ja": "映画やドラマ、小説で見た宇宙の場面12編を、本物の物理でもう一度体験します。最後に本当かどうかを判定します。小惑星の進路を変えるは最後まで無料、ほかの場面も10秒ずつ無料で味わえます。場面をタップすると始まります。",
+    "zh-Hans": "把电影、剧集和小说里的 12 个太空场景，用真实物理重新经历一遍，最后判定是真是假。推开小行星全程免费，其他场景可以各免费体验 10 秒。轻点场景即可开始。",
+    "zh-Hant": "把電影、影集和小說裡的 12 個太空場景，用真實物理重新經歷一遍，最後判定是真是假。推開小行星全程免費，其他場景可以各免費體驗 10 秒。點一下場景即可開始。",
+    "es-MX": "Doce escenas espaciales que conoces del cine, las series y los libros, vividas con física real y con un veredicto al final: ¿es verdad o no? Desvía un asteroide es gratis de principio a fin, y las demás se pueden probar gratis 10 segundos. Toca una escena para empezar.",
+    "de": "Zwölf Weltraumszenen aus Filmen, Serien und Romanen, mit echter Physik nachgespielt, am Ende mit einem Urteil: wahr oder nicht. Einen Asteroiden ablenken ist komplett kostenlos, alle anderen Szenen kannst du je 10 Sekunden kostenlos ausprobieren. Tippe auf eine Szene, um loszulegen.",
+    "fr": "Douze scènes spatiales tirées de films, de séries et de romans, rejouées avec une vraie physique et jugées à la fin : vrai ou pas. Dévier un astéroïde est entièrement gratuit, et chaque autre scène s’essaie gratuitement pendant 10 secondes. Touchez une scène pour commencer.",
+    "pt-BR": "Doze cenas espaciais de filmes, séries e livros, vividas com física real e com um veredito no fim: é verdade ou não? Desviar um asteroide é grátis do início ao fim, e as outras cenas podem ser provadas de graça por 10 segundos. Toque em uma cena para começar."
+   },
+   "proBody": {
+    "ko": "영화·드라마·소설에서 본 우주 장면 열두 편을 실제 물리로 다시 겪어 봐요. 끝에는 진짜였는지 판정해요. Pro에서는 모두 바로 해 볼 수 있어요. 장면을 누르면 시작해요.",
+    "en": "Twelve space scenes you know from films, series and novels, played on real physics, each ending with a verdict: true or not. All open with Pro. Tap a scene to begin.",
+    "ja": "映画やドラマ、小説で見た宇宙の場面12編を、本物の物理でもう一度体験します。最後に本当かどうかを判定します。Proならすべてすぐに楽しめます。場面をタップすると始まります。",
+    "zh-Hans": "把电影、剧集和小说里的 12 个太空场景，用真实物理重新经历一遍，最后判定是真是假。Pro 用户可以全部直接体验。轻点场景即可开始。",
+    "zh-Hant": "把電影、影集和小說裡的 12 個太空場景，用真實物理重新經歷一遍，最後判定是真是假。Pro 用戶可以全部直接體驗。點一下場景即可開始。",
+    "es-MX": "Doce escenas espaciales que conoces del cine, las series y los libros, vividas con física real y con un veredicto al final: ¿es verdad o no? Todas se abren con Pro. Toca una escena para empezar.",
+    "de": "Zwölf Weltraumszenen aus Filmen, Serien und Romanen, mit echter Physik nachgespielt, am Ende mit einem Urteil: wahr oder nicht. Mit Pro sind alle sofort offen. Tippe auf eine Szene, um loszulegen.",
+    "fr": "Douze scènes spatiales tirées de films, de séries et de romans, rejouées avec une vraie physique et jugées à la fin : vrai ou pas. Toutes s’ouvrent avec Pro. Touchez une scène pour commencer.",
+    "pt-BR": "Doze cenas espaciais de filmes, séries e livros, vividas com física real e com um veredito no fim: é verdade ou não? Todas abrem com o Pro. Toque em uma cena para começar."
+   },
+   "cta": {
+    "action": "openPro",
+    "label": {
+     "ko": "Pro 보기",
+     "en": "See Pro",
+     "ja": "Proを見る",
+     "zh-Hans": "查看 Pro",
+     "zh-Hant": "查看 Pro",
+     "es-MX": "Ver Pro",
+     "de": "Pro ansehen",
+     "fr": "Voir Pro",
+     "pt-BR": "Ver o Pro"
+    }
+   }
   }
  ]
 }
