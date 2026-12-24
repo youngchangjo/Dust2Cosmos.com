@@ -421,3 +421,19 @@ p { text-wrap: pretty; }
   .spaceflight-card img { border-radius: 12px; }
   .spaceflight-free { margin-top: 40px; }
 }
+
+/* The numbers and journeys that follow the devices */
+.voyage-numbers { padding-block: 40px 110px; }
+/* Device captures keep their own widths inside the stage */
+.device-stage .actual-ipad { width: 88%; }
+.device-stage .actual-iphone { width: 25%; }
+/* Space run: a full 16:9 capture, clear of the words above it */
+#run .voyage-figure { margin-top: 56px; padding-inline: var(--gutter); box-sizing: border-box; max-width: calc(1280px + 2 * var(--gutter)); margin-inline: 0; }
+#run .voyage-figure > img { aspect-ratio: 16 / 9; object-fit: cover; max-height: none; height: auto; }
+#run .voyage-figure figcaption { padding-inline: 0; }
+@media (max-width: 700px) {
+  .hero-note { color: #dfe9f0; text-shadow: 0 0 4px #000, 0 1px 14px #000; }
+  .voyage-numbers { padding-block: 10px 70px; }
+  #run .voyage-figure { margin-top: 32px; }
+  #run .voyage-figure > img { border-radius: 12px; }
+}

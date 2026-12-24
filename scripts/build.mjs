@@ -5,6 +5,10 @@ import { site, locales } from '../content/site.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const media = JSON.parse(await readFile(new URL('../assets/media/manifest.json', import.meta.url), 'utf8'));
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Copy that differs before and after release carries both versions; site.release.status picks one.
+const settle = (v) => Array.isArray(v) ? v.map(settle) : v && typeof v === 'object'
+  ? ('upcoming' in v && 'available' in v ? v[site.release.status] : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, settle(x)]))) : v;
+const copy = settle(locales);
 const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
 
 function image(key, alt, { eager = false, className = '', sizes = '100vw' } = {}) {
@@ -13,20 +17,23 @@ function image(key, alt, { eager = false, className = '', sizes = '100vw' } = {}
   return `<img class="${className}" data-media="${key}" src="/assets/media/${asset.file}" srcset="${srcset}" sizes="${sizes}" width="${asset.width}" height="${asset.height}" alt="${escape(alt)}" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`;
 }
 
-for (const [lang, t] of Object.entries(locales)) {
+for (const [lang, t] of Object.entries(copy)) {
   const path = lang === 'en' ? '/' : '/ko/';
   const canonical = site.origin + path;
   const screenCaption = media.assets.devicesMockup.generated
     ? t.mockupNote : (lang === 'ko' ? '우주먼지의 실제 앱 화면입니다.' : 'Screens captured from the Dust to Cosmos app.');
+  // Search engines are told what the published version does; 3.5 joins the list when it is out.
+  const shown = site.release.status === 'available' ? [...t.newCards, ...t.flightCards] : t.flightCards;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${site.origin}/#organization`, name: 'SnapWorks Lab', url: 'https://snapworkslab.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'sunset@snapworkslab.com' } },
       { '@type': 'WebSite', '@id': `${site.origin}/#website`, name: 'Dust to Cosmos', url: site.origin + '/', inLanguage: ['en', 'ko'], publisher: { '@id': `${site.origin}/#organization` } },
-      { '@type': 'SoftwareApplication', '@id': `${site.origin}/#app`, name: 'Dust to Cosmos', alternateName: ['Dust to Cosmos: Space Explorer', '우주먼지'], applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', availableOnDevice: ['iPhone', 'iPad'], featureList: t.flightCards.map(([, title]) => title), screenshot: t.flightCards.map(([key]) => `${site.origin}/assets/screens/flight-${key}-1280.webp`), url: site.origin + '/', downloadUrl: site.appStore, sameAs: [site.appStore], description: t.truthText, publisher: { '@id': `${site.origin}/#organization` } },
+      { '@type': 'SoftwareApplication', '@id': `${site.origin}/#app`, name: 'Dust to Cosmos', alternateName: ['Dust to Cosmos: Space Explorer', '우주먼지'], applicationCategory: 'EducationalApplication', operatingSystem: 'iOS, iPadOS', availableOnDevice: ['iPhone', 'iPad'], featureList: shown.map(([, title]) => title), screenshot: shown.map(([key]) => `${site.origin}/assets/screens/flight-${key}-1280.webp`), url: site.origin + '/', downloadUrl: site.appStore, sameAs: [site.appStore], description: t.truthText, publisher: { '@id': `${site.origin}/#organization` } },
       { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: t.title, description: t.description, inLanguage: lang, dateModified: site.updated, isPartOf: { '@id': `${site.origin}/#website` }, about: { '@id': `${site.origin}/#app` }, primaryImageOfPage: { '@type': 'ImageObject', url: `${site.origin}/assets/media/social-${lang}.jpg`, caption: t.concept } },
     ],
   };
+  const cards = (list) => `<div class="spaceflight-grid">${list.map(([key, title, text, alt]) => `<figure class="spaceflight-card"><img src="/assets/screens/flight-${key}-1280.webp" srcset="/assets/screens/flight-${key}-640.webp 640w, /assets/screens/flight-${key}-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 44vw" width="1280" height="720" alt="${escape(alt)}" loading="lazy" decoding="async"><figcaption><h3>${title}</h3><p>${text}</p></figcaption></figure>`).join('')}</div>`;
   const storeLink = (label, className = 'button button-primary') => `<a class="${className}" href="${site.appStore}" aria-label="${escape(t.download)}">${escape(label)}${arrow}</a>`;
   const html = `<!DOCTYPE html>
 <html lang="${lang}">
@@ -80,7 +87,7 @@ for (const [lang, t] of Object.entries(locales)) {
   <header class="site-header">
     <a class="brand" href="${path}" aria-label="${escape(t.brand + ' · ' + t.home)}"><img src="/assets/icons/app-icon-3.0.png" width="32" height="32" alt="">${t.brand}<span class="brand-version">${site.release.version}</span></a>
     <nav class="primary-nav" id="navigation" aria-label="${lang === 'ko' ? '주요 메뉴' : 'Main navigation'}">
-      ${['new', 'ipad', 'explore', 'faq'].map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}
+      ${['new', 'experiences', 'explore', 'faq'].map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}
     </nav>
     <div class="header-actions"><nav class="language-switch" aria-label="${lang === 'ko' ? '언어' : 'Language'}"><a href="/" lang="en" hreflang="en" ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="/ko/" lang="ko" hreflang="ko" ${lang === 'ko' ? 'aria-current="page"' : ''}>한국어</a></nav>${storeLink(t.storeShort, 'header-store')}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="${t.menu}" data-open-label="${t.menu}" data-close-label="${t.closeMenu}"><span></span><span></span></button></div>
   </header>
@@ -104,9 +111,21 @@ for (const [lang, t] of Object.entries(locales)) {
       <div class="recognition-detail"><span class="recognition-laurel left" aria-hidden="true"><img src="/assets/laurel-0925.png" width="1536" height="1024" alt=""></span><span class="recognition-laurel right" aria-hidden="true"><img src="/assets/laurel-0925.png" width="1536" height="1024" alt=""></span><p class="recognition-secondary" lang="en">${site.featuring.canadaTitle}</p><a class="recognition-link" href="${site.featuring.canada}">${t.featuredCanada} ↗</a></div>
     </aside>
 
-    <section class="spaceflight section-pad" id="new" aria-labelledby="spaceflight-title">
+    <section class="spaceflight section-pad" id="new" aria-labelledby="new-title">
+      <div class="spaceflight-head"><p class="eyebrow accent">${t.newLabel}</p><h2 id="new-title">${t.newTitle}</h2><p class="section-description">${t.newIntro}</p></div>
+      ${cards(t.newCards)}
+      <div class="spaceflight-free"><h3>${t.newFreeTitle}</h3><p>${t.newFree}</p></div>
+      <p class="fine-print spaceflight-note">${t.newNote}</p>
+    </section>
+
+    <section class="voyage" id="run" aria-labelledby="voyage-title">
+      <div class="voyage-head section-pad"><p class="eyebrow accent">${t.voyageLabel}</p><h2 id="voyage-title">${t.voyageTitle}</h2><p class="section-description">${t.voyageIntro}</p></div>
+      <figure class="voyage-figure"><img src="/assets/screens/run-1920.webp" srcset="/assets/screens/run-960.webp 960w, /assets/screens/run-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="${escape(t.voyageAlt)}" loading="lazy" decoding="async"><figcaption>${t.voyageNote}</figcaption></figure>
+    </section>
+
+    <section class="spaceflight section-pad" id="experiences" aria-labelledby="spaceflight-title">
       <div class="spaceflight-head"><p class="eyebrow accent">${t.flightLabel}</p><h2 id="spaceflight-title">${t.flightTitle}</h2><p class="section-description">${t.flightIntro}</p></div>
-      <div class="spaceflight-grid">${t.flightCards.map(([key, title, text, alt]) => `<figure class="spaceflight-card"><img src="/assets/screens/flight-${key}-1280.webp" srcset="/assets/screens/flight-${key}-640.webp 640w, /assets/screens/flight-${key}-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 44vw" width="1280" height="720" alt="${escape(alt)}" loading="lazy" decoding="async"><figcaption><h3>${title}</h3><p>${text}</p></figcaption></figure>`).join('')}</div>
+      ${cards(t.flightCards)}
       <div class="spaceflight-free"><h3>${t.flightFreeTitle}</h3><p>${t.flightFree}</p></div>
       <p class="fine-print spaceflight-note">${t.flightNote}</p>
     </section>
@@ -120,15 +139,13 @@ for (const [lang, t] of Object.entries(locales)) {
     <section class="device-section section-pad" id="ipad" aria-labelledby="ipad-title">
       <div class="device-intro"><p class="eyebrow">${t.ipadLabel}</p><h2 id="ipad-title">${t.ipadTitle}</h2><p class="section-description">${t.ipadIntro}</p></div>
       <figure class="device-figure">
-        <div class="device-stage"><div class="actual-devices"><img class="actual-ipad" src="/assets/screens/${lang}-ipad.webp" width="2752" height="2064" alt="${escape(t.devicesAlt)}" loading="lazy"><img class="actual-iphone" src="/assets/screens/${lang}-iphone.webp" width="1206" height="2622" alt="${escape(t.devicesAlt)}" loading="lazy"></div></div>
+        <div class="device-stage"><div class="actual-devices"><img class="actual-ipad" src="/assets/screens/${lang}-ipad.webp" width="1720" height="1290" alt="${escape(t.devicesAlt)}" loading="lazy"><img class="actual-iphone" src="/assets/screens/${lang}-iphone.webp" width="804" height="1748" alt="${escape(t.devicesAlt)}" loading="lazy"></div></div>
         <figcaption>${t.mockupNote}</figcaption>
       </figure>
       <div class="device-benefits">${t.devices.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
     </section>
 
-    <section class="voyage" aria-labelledby="voyage-title">
-      <div class="voyage-head section-pad"><p class="eyebrow accent">${t.voyageLabel}</p><h2 id="voyage-title">${t.voyageTitle}</h2><p class="section-description">${t.voyageIntro}</p></div>
-      <figure class="voyage-figure"><img src="/assets/screens/${lang}-voyage.webp" width="2752" height="2064" alt="${escape(t.voyageAlt)}" loading="lazy"><figcaption>${t.voyageNote}</figcaption></figure>
+    <section class="voyage voyage-numbers" aria-label="${lang === 'ko' ? '더 둘러볼 것' : 'More to explore'}">
       <div class="voyage-statistics section-pad">${t.voyageFacts.map(([number, label]) => `<div><span>${number}</span><p>${label}</p></div>`).join('')}</div>
       <div class="journey-details section-pad">${t.journeys.map(([title, text]) => `<article><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
     </section>
@@ -158,10 +175,14 @@ for (const [lang, t] of Object.entries(locales)) {
   await writeFile(root + path + 'index.html', html);
 }
 
-const alternates = Object.keys(locales).map(lang => `<xhtml:link rel="alternate" hreflang="${lang}" href="${site.origin}${lang === 'en' ? '/' : '/ko/'}"/>`).join('');
+const alternates = Object.keys(copy).map(lang => `<xhtml:link rel="alternate" hreflang="${lang}" href="${site.origin}${lang === 'en' ? '/' : '/ko/'}"/>`).join('');
 await writeFile(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${['/', '/ko/', '/privacy/', '/support/'].map(path => `  <url><loc>${site.origin}${path}</loc><lastmod>${site.updated}</lastmod>${path === '/' || path === '/ko/' ? alternates + `<xhtml:link rel="alternate" hreflang="x-default" href="${site.origin}/"/>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 console.log('Built English and Korean static landing pages and sitemap.');
 
 // Keep the optional machine-readable summary aligned with visible copy. It is
 // a convenience for readers, not a special requirement for AI search inclusion.
-await writeFile(root + 'llms.txt', `# Dust to Cosmos — 우주먼지\n\n> ${locales.en.truthText}\n\nUpdated: ${site.updated}. Version ${site.release.version} is available on the App Store (current published version: ${site.release.current}).\n\n## Official pages\n- [English](${site.origin}/)\n- [한국어](${site.origin}/ko/)\n- [App Store](${site.appStore})\n- [Support](${site.origin}/support/)\n- [Privacy](${site.origin}/privacy/)\n\n## Product facts\n${locales.en.faq.map(([q,a])=>`### ${q}\n${a}`).join('\n\n')}\n\n## New in ${site.release.version}\n${locales.en.flightIntro}\n\n${locales.en.flightCards.map(([, title, text]) => `- **${title}:** ${text}`).join('\n')}\n\n${locales.en.flightFree}\n\n## Pro experiences\n${locales.en.proList.map(s=>'- '+s).join('\n')}\n\n## Scientific context\nRecent cloud observations may be delayed or missing. Data timestamps remain visible. Flight obstacles, early Earth environments and black hole effects are explanatory models. Space experiences reconstruct missions from published records, voices and terrain; the Mars city is a concept. The website globe is illustrative, not the native app renderer or a live weather feed.\n\n- [NASA Science](https://science.nasa.gov/)\n- [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)\n- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/)\n`);
+const en = copy.en;
+const lines = (list) => list.map(([, title, text]) => `- **${title}:** ${text}`).join('\n');
+const status = site.release.status === 'available' ? `Version ${site.release.version} is available on the App Store.`
+  : `Version ${site.release.version} is being prepared for the App Store; the App Store link opens the published version (${site.release.current}).`;
+await writeFile(root + 'llms.txt', `# Dust to Cosmos — 우주먼지\n\n> ${en.truthText}\n\nUpdated: ${site.updated}. ${status}\n\n## Official pages\n- [English](${site.origin}/)\n- [한국어](${site.origin}/ko/)\n- [App Store](${site.appStore})\n- [Support](${site.origin}/support/)\n- [Privacy](${site.origin}/privacy/)\n\n## Product facts\n${en.faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}\n\n## ${en.newLabel}\n${en.newIntro}\n\n${lines(en.newCards)}\n\n${en.newFree}\n\n## ${en.flightLabel}\n${en.flightTitle} ${en.flightIntro}\n\n${lines(en.flightCards)}\n\n${en.flightFree}\n\n## Pro experiences\n${en.proList.map(s => '- ' + s).join('\n')}\n\n## Scientific context\nRecent cloud observations may be delayed or missing. Data timestamps remain visible. The game and the airliner flights are fictional; early Earth environments and black hole effects are explanatory models. Space experiences reconstruct missions from published records, voices and terrain; the Mars city is a concept. The website globe is illustrative, not the native app renderer or a live weather feed.\n\n- [NASA Science](https://science.nasa.gov/)\n- [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)\n- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/)\n`);

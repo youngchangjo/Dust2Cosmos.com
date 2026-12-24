@@ -3,11 +3,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://dust2cosmos.com'
+COPY = (ROOT / 'content/site.mjs').read_text()
+VERSION = re.search(r'"version": "([^"]+)"', COPY).group(1)
+AVAILABLE = '"status": "available"' in COPY
 failures = []
 checks = []
 
@@ -98,9 +102,11 @@ for route, doc in docs.items():
         check(not any(key in app for key in ['aggregateRating', 'offers', 'softwareVersion', 'award']), route + ': no fabricated price, rating, release or award')
         check('FAQPage' not in types, route + ': no commercial FAQ rich-result claim')
         text = ' '.join(doc.text)
-        for term in ['3.2', 'iPhone', 'iPad', 'Pro', '109', '24', 'Best New Apps and Updates']:
+        for term in [VERSION, 'iPhone', 'iPad', 'Pro', '109', '24', 'Best New Apps and Updates']:
             check(term in text, route + ': meaningful static content ' + term)
-        check(('Available now' if lang == 'en' else '지금 이용 가능') in text, route + ': visible available status')
+        status = ('Available now' if lang == 'en' else '지금 이용 가능') if AVAILABLE else ('Coming soon' if lang == 'en' else '출시 예정')
+        check(status in text, route + ': visible release status')
+        check(('Copernicus' in text) and ('EOX' in text), route + ': map picture credit')
         check(('Actual' if lang == 'en' else '실제 앱 화면') in text, route + ': actual native capture disclosure')
         check('18 documentaries' not in text and '18편' not in text, route + ': withdrawn Cinema absent')
         check('120 FPS' in text and '30/60' in text if lang == 'en' else '120 FPS' in text and '30·60' in text, route + ': current Pro Motion boundary')

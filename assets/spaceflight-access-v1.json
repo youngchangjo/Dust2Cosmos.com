@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "note": "3.2 free/Pro boundary, as with the documentaries: the Apollo 11 landing is free, the other experiences are Pro. 3.3 adds the asteroid nudge, free in full. Values: free, pro, dailyOnce, dailyMinutes:N. An unlisted experience uses the app's bundled rule.",
   "access": {
+    "spaceDust": "free",
+    "earthDescent": "free",
+    "earthFlight": "free",
+    "eclipse": "free",
+    "quietSpace": "free",
     "moonLanding": "free",
     "moonWalk": "pro",
     "moonChallenge": "pro",

@@ -2,7 +2,7 @@
 
 > Dust to Cosmos is a 3D space exploration app by SnapWorks Lab for iPhone and iPad. Explore connected worlds, compare their sizes, and read the evidence behind real discoveries. Source labels distinguish observations, reconstructions and modeled imagery.
 
-Updated: 2026-11-16. Version 3.2 is available on the App Store (current published version: 3.2).
+Updated: 2026-12-25. Version 3.5 is being prepared for the App Store; the App Store link opens the published version (3.3).
 
 ## Official pages
 - [English](https://dust2cosmos.com/)
@@ -15,48 +15,66 @@ Updated: 2026-11-16. Version 3.2 is available on the App Store (current publishe
 ### What is Dust to Cosmos?
 Dust to Cosmos: Space Explorer is a 3D space exploration app for iPhone and iPad, made by SnapWorks Lab. Explore connected planets, moons, stars, black holes and deep-sky objects, relive real missions from Apollo 11 to Mars, and read the scientific sources behind them.
 
-### Is Dust to Cosmos 3.2 available now?
-Yes. Version 3.2 is available on the App Store with twenty space experiences. Start with free previews and continue Pro experiences with a one-time purchase. Images in the 3.2 section were rendered by the 3.2 build.
+### Is Dust to Cosmos 3.5 available now?
+3.5 is being prepared for the App Store. The App Store link opens the currently published version, which already has the space experiences. The journey to the edge of the universe, Earth up close, Space run and the sky calendar arrive when 3.5 is released. Images in the 3.5 section were rendered by the 3.5 build.
 
 ### Is the Apollo 11 landing really free?
-Yes. The Apollo 11 landing is free from undocking to “The Eagle has landed,” and leads into a free preview of the walk at Tranquility Base. The other 19 experiences open as free previews up to their first big moment, and Pro continues them.
+Yes. The Apollo 11 landing is free from undocking to “The Eagle has landed,” and leads into a free preview of the walk at Tranquility Base. The asteroid nudge is free to the end too. The other experiences open as free previews, and Pro continues them.
 
 ### Does it support iPad as well as iPhone?
 Yes. iPhone defaults to portrait and also supports landscape. iPad uses a broad landscape workspace for exploration and detail.
 
 ### What stays free, and what is included in Pro?
-Core exploration, Voyager 1 and 2, the Neptune encounter, the Apollo 11 landing, Moon finding, the first documentary, Earthrise and the Pale Blue Dot, sources, basic sharing and 30/60 FPS stay free, and every Pro experience opens with a free preview. Advanced experiences share one non-consumable Pro purchase with no subscription and Family Sharing for up to six people. High-refresh Pro Motion requires Pro; actual frame rates depend on the scene, hardware, temperature and power state. Check the app for regional pricing.
+Core exploration, Voyager 1 and 2, the Neptune encounter, the Apollo 11 landing, the asteroid nudge, Moon finding, the first documentary, Earthrise and the Pale Blue Dot, sources, basic sharing and 30/60 FPS stay free. From 3.5 the journey to the edge of the universe, the sky calendar, the day you were born and the widgets are free as well. Advanced experiences share one non-consumable Pro purchase with no subscription and Family Sharing for up to six people. High-refresh Pro Motion requires Pro; actual frame rates depend on the scene, hardware, temperature and power state. Check the app for regional pricing.
+
+### Does the journey from my location share where I am?
+No. In 3.5 the app asks for your location only when you choose to start from your own place, and you can pick a city instead. The coordinates stay on your device. When you go down to the ground, map pictures are requested for that area, so the map servers can tell roughly which area you are looking at.
 
 ### Is the imagery live, observed or simulated?
-It depends on the feature. Cloud observations show capture times and can have gaps. The cinematic Sun uses archival data and modeled effects. Voyager uses public trajectory coverage, while piloted flight is virtual. Deep-time geography is reconstructed; early environments are modeled. Source and Truth Class information distinguish these cases. Space experiences reconstruct missions from published records, voices and terrain; approximate or reconstructed values are labeled, and the Mars city is a concept.
+It depends on the feature. Cloud observations show capture times and can have gaps. The cinematic Sun uses archival data and modeled effects. Voyager uses public trajectory coverage. From 3.5, the journey to the edge of the universe uses measured positions of asteroids, stars, galaxies and quasars, and the descents use satellite pictures and height data, while the flights and Space run are virtual. Deep-time geography is reconstructed; early environments are modeled. Space experiences reconstruct missions from published records, voices and terrain; approximate values are labeled, and the Mars city is a concept.
 
 ### Can I use it offline?
-Bundled celestial content and offline science materials can be explored without a continuous connection. Fresh cloud observations and other network data need internet access. Cloud replay depends on the validated records actually available on the device.
+Bundled celestial content and offline science materials can be explored without a continuous connection. Fresh cloud observations, the map pictures for descents and flights, and other network data need internet access. Cloud replay depends on the validated records actually available on the device.
 
 ### Was Dust to Cosmos featured on the App Store?
 Yes. In July 2026, Dust to Cosmos appeared in “Best New Apps and Updates” in the United States and “Hot This Week” in Canada, on both iPhone and iPad. These placements were documented on July 4, 2026; that is the verification date, not a confirmed first day of featuring. Apple’s collections change over time.
 
-## New in 3.2
-Relive Apollo 11 from undocking to touchdown with the real voices and LRO terrain. Then keep going: walk at Tranquility Base, ride the Saturn V, dock with the ISS and watch the first base rise on Mars.
+## Coming in 3.5
+New things to do, made from measured positions, satellite pictures and real terrain.
+
+- **Become space dust:** Start from your own spot and back away past the Moon, the planets, 70,000 stars and 230,000 galaxies and quasars to the oldest light, then come home. Free from start to finish.
+- **From space to the ground:** Drop from orbit to real mountains and canyons in one move. Hallasan, the Grand Canyon and Mount Fuji are free. Pro opens any place outside the polar regions.
+- **Fly over real terrain:** Take a window seat above the real land and collect a passport stamp for each landform you pass. Seoul to Jeju is free, and Pro adds 129 airports. These are simulated flights, not airline services.
+- **Space run:** A one-finger game of about a minute through Saturn’s rings, a Moon valley, the fires of the Sun, a Mars canyon and past a black hole. The course changes daily and Game Center keeps the rankings. The first level at Saturn is free.
+- **Your sky, ahead of time:** See the full Moons, meteor showers, close meetings and eclipses coming to your place, with evening reminders if you want them. Then follow an eclipse’s shadow from space.
+- **Today, your birthday, bedtime:** What happened in space on this date, the planets on the day you were born, and a quiet universe that turns itself off after you fall asleep. Add widgets for the Earth, the Moon and the next event in the sky.
+
+The whole journey to the edge of the universe, the sky calendar, the day you were born and the widgets are free. So are three descents, the Seoul to Jeju flight, the first level of Space run and one quiet scene. One Pro purchase opens the rest, with no subscription.
+
+## In the app today
+Thirty-two space experiences, from Apollo to Mars. Relive Apollo 11 from undocking to touchdown with the real voices and LRO terrain. Then walk at Tranquility Base, ride the Saturn V, dock with the ISS, watch the first base rise on Mars, and test twelve scenes you know from films and novels against real physics.
 
 - **Apollo 11 and the Moon:** Land Eagle with the real voices and LRO terrain, walk at Tranquility Base, drive the rover and drop the hammer and feather. The Apollo 11 landing is free.
 - **Saturn V to orbit:** Ride the launch with Jack King’s real countdown, through staging and the escape tower, then swing around the Moon with Artemis II.
 - **The ISS, Hubble and Crew Dragon:** Float in the Cupola, see when the station passes your city, step out on a spacewalk, repair Hubble and dock Crew Dragon.
 - **Mars, from landing to a city:** Land Perseverance, fly Ingenuity, spend a day on Mars and watch the first base and a concept city take shape, piece by piece.
+- **If that scene were real:** Twelve scenes you know from films, series and novels, played on real physics and judged at the end: an hour beside a black hole, alone on Mars, a debris storm outside the ISS. Pushing an asteroid off course is free.
+- **Apollo 13, the way home:** An oxygen tank bursts on the way to the Moon. Move into the lunar module, share out its little power, fit a square filter to a round socket and bring all three home.
 
-Pro experiences open as a free preview up to their first big moment, with a short trailer of what comes next. Buy Pro there and you carry on from the same scene. The landing challenge gives one free attempt a day.
+The Apollo 11 landing and the asteroid nudge are free to the end. The others open as a free preview, with a short trailer of what comes next. Buy Pro there and you carry on from the same scene. The landing challenge gives one free attempt a day.
 
 ## Pro experiences
-- 19 space experiences beyond the free preview
-- Cinematic Earth, Sun & planets
+- Every space experience past its free preview
 - Documentaries 2–6 and every photo moment
-- Black Hole Studio & the full Solar System flight
-- Earth Through Time & 3D Earth Interior
+- Cinematic Earth, Sun & planets
+- Black Hole Studio, Earth Through Time & 3D Earth Interior
 - Observed clouds, observatories, dossiers & notebooks
+- Descents almost anywhere on Earth and flights between 129 airports · 3.5
+- Every stage and level of Space run · 3.5
 - Pro Motion · up to 120 FPS on supported devices
 
 ## Scientific context
-Recent cloud observations may be delayed or missing. Data timestamps remain visible. Flight obstacles, early Earth environments and black hole effects are explanatory models. Space experiences reconstruct missions from published records, voices and terrain; the Mars city is a concept. The website globe is illustrative, not the native app renderer or a live weather feed.
+Recent cloud observations may be delayed or missing. Data timestamps remain visible. The game and the airliner flights are fictional; early Earth environments and black hole effects are explanatory models. Space experiences reconstruct missions from published records, voices and terrain; the Mars city is a concept. The website globe is illustrative, not the native app renderer or a live weather feed.
 
 - [NASA Science](https://science.nasa.gov/)
 - [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)

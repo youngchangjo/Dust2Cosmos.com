@@ -236,6 +236,95 @@
      "pt-BR": "Ver o Pro"
     }
    }
+  },
+  {
+   "id": "earth-35-2026-12",
+   "group": "earth-35",
+   "startsAt": "2026-12-22T15:00:00Z",
+   "endsAt": "2099-12-31T15:00:00Z",
+   "minimumAppVersion": "3.5",
+   "audience": "all",
+   "art": "features",
+   "highlights": [
+    "spaceDust",
+    "feature.voyage",
+    "earthDescent",
+    "earthFlight",
+    "feature.skyEvents",
+    "eclipse",
+    "feature.birthday",
+    "quietSpace",
+    "feature.widgets"
+   ],
+   "label": {
+    "ko": "3.5 업데이트",
+    "en": "New in 3.5",
+    "ja": "3.5の新機能",
+    "zh-Hans": "3.5 新功能",
+    "zh-Hant": "3.5 新功能",
+    "es-MX": "Novedades de 3.5",
+    "de": "Neu in 3.5",
+    "fr": "Nouveautés de la 3.5",
+    "pt-BR": "Novidades da 3.5"
+   },
+   "title": {
+    "ko": "우주 끝에서 산꼭대기까지",
+    "en": "From the edge of the universe to a mountaintop",
+    "ja": "宇宙の果てから山の頂まで",
+    "zh-Hans": "从宇宙边缘到山巅",
+    "zh-Hant": "從宇宙邊緣到山巔",
+    "es-MX": "Del borde del universo a la cima de una montaña",
+    "de": "Vom Rand des Universums bis auf einen Berggipfel",
+    "fr": "Du bord de l’univers au sommet d’une montagne",
+    "pt-BR": "Da borda do universo ao topo de uma montanha"
+   },
+   "body": {
+    "ko": "새로 해 볼 것이 아홉 가지 생겼어요. 장면을 누르면 바로 시작해요. ‘무료’는 끝까지, ‘무료로 시작’은 첫 부분을 무료로 해 볼 수 있어요.",
+    "en": "Nine new things to try. Tap a scene to begin. “Free” is free to the end, and “Free to start” opens with a free part.",
+    "ja": "新しく楽しめるものが9つ増えました。場面をタップするとすぐに始まります。「無料」は最後まで、「無料で始める」は最初の部分を無料で楽しめます。",
+    "zh-Hans": "新增九项内容。轻点场景即可开始。“免费”可以一直免费体验，“免费开始”可以先免费体验一部分。",
+    "zh-Hant": "新增九項內容。點一下場景即可開始。「免費」可以一直免費體驗，「免費開始」可以先免費體驗一部分。",
+    "es-MX": "Nueve cosas nuevas por probar. Toca una escena para empezar. “Gratis” es gratis hasta el final y “Empieza gratis” incluye una parte gratis.",
+    "de": "Neun neue Dinge zum Ausprobieren. Tippe auf eine Szene, um loszulegen. „Gratis⁠“ ist bis zum Ende kostenlos, „Kostenlos starten⁠“ beginnt mit einem kostenlosen Teil.",
+    "fr": "Neuf nouveautés à essayer. Touchez une scène pour commencer. « Gratuit » l’est jusqu’au bout, « Gratuit pour commencer » comporte une partie gratuite.",
+    "pt-BR": "Nove novidades para experimentar. Toque em uma cena para começar. “Grátis” é grátis até o fim, e “Comece grátis” tem uma parte gratuita."
+   },
+   "note": {
+    "ko": "그 밖에 천체를 축소하면 우주 끝까지 이어지고, 천체 25곳을 새로 그렸어요. 오늘의 우주와 우주 여권도 생겼어요.",
+    "en": "Also new: zoom out from any world in the Solar System to the edge of the universe, 25 places redrawn, Today in space, and a Space passport for your stamps.",
+    "ja": "ほかにも、太陽系の天体を縮小すると宇宙の果てまでつながり、25か所の天体を描き直しました。「今日の宇宙」と「宇宙パスポート」も加わりました。",
+    "zh-Hans": "此外，缩小太阳系中的天体可以一直到达宇宙边缘，重新绘制了 25 处天体，还新增了“今日宇宙”和“太空护照”。",
+    "zh-Hant": "此外，縮小太陽系中的天體可以一直到達宇宙邊緣，重新繪製了 25 處天體，還新增了「今日宇宙」和「太空護照」。",
+    "es-MX": "Además: aleja la vista de cualquier mundo del sistema solar hasta el borde del universo, 25 lugares redibujados, Hoy en el espacio y un Pasaporte espacial para tus sellos.",
+    "de": "Außerdem: Zoome von jeder Welt im Sonnensystem hinaus bis zum Rand des Universums, 25 neu gezeichnete Orte, „Heute im All“ und ein Weltraumpass für deine Stempel.",
+    "fr": "Et aussi : reculez depuis n’importe quel astre du Système solaire jusqu’au bord de l’univers, 25 lieux redessinés, « Aujourd’hui dans l’espace » et un Passeport spatial pour vos tampons.",
+    "pt-BR": "E mais: afaste-se de qualquer mundo do Sistema Solar até a borda do universo, 25 lugares redesenhados, Hoje no espaço e um Passaporte espacial para seus carimbos."
+   },
+   "proBody": {
+    "ko": "새로 해 볼 것이 아홉 가지 생겼어요. Pro에서는 모두 끝까지 해 볼 수 있어요. 장면을 누르면 바로 시작해요.",
+    "en": "Nine new things to try, all open in full with Pro. Tap a scene to begin.",
+    "ja": "新しく楽しめるものが9つ増えました。Proならすべて最後まで楽しめます。場面をタップするとすぐに始まります。",
+    "zh-Hans": "新增九项内容，Pro 可完整体验全部内容。轻点场景即可开始。",
+    "zh-Hant": "新增九項內容，Pro 可完整體驗全部內容。點一下場景即可開始。",
+    "es-MX": "Nueve cosas nuevas por probar, todas completas con Pro. Toca una escena para empezar.",
+    "de": "Neun neue Dinge zum Ausprobieren, mit Pro alle in voller Länge. Tippe auf eine Szene, um loszulegen.",
+    "fr": "Neuf nouveautés à essayer, toutes complètes avec Pro. Touchez une scène pour commencer.",
+    "pt-BR": "Nove novidades para experimentar, todas completas com o Pro. Toque em uma cena para começar."
+   },
+   "cta": {
+    "action": "openPro",
+    "label": {
+     "ko": "Pro 보기",
+     "en": "See Pro",
+     "ja": "Proを見る",
+     "zh-Hans": "查看 Pro",
+     "zh-Hant": "查看 Pro",
+     "es-MX": "Ver Pro",
+     "de": "Pro ansehen",
+     "fr": "Voir Pro",
+     "pt-BR": "Ver o Pro"
+    }
+   }
   }
  ]
 }
