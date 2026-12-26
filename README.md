@@ -68,6 +68,17 @@ npm run build
 
 공유 이미지 다시 생성: `node scripts/social-preview.mjs`. 지구 텍스처 다시 변환: `node scripts/prepare-earth.mjs /absolute/path/earth-textures`.
 
+## 우주먼지 키즈 소개 페이지
+
+/kids/ 페이지의 원본은 키즈 저장소의 website/ 폴더입니다. 여기서 직접 고치지 말고, 키즈 저장소에서 고친 뒤 아래 명령으로 다시 만듭니다. 처리방침(kids/privacy/index.html)은 이 저장소에서 관리하며 건드리지 않습니다.
+
+~~~sh
+node <키즈 저장소>/website/tools/export.cjs "$PWD/kids"
+npm run check
+~~~
+
+키즈 페이지에는 방문 분석 도구를 넣지 않습니다. 앱이 공개되면 다운로드 단추, 첫 화면 연결, 사이트맵을 함께 더합니다.
+
 ## 검증과 근거
 
 ```sh

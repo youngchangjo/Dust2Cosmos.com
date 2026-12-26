@@ -1,6 +1,6 @@
 {
-  "passed": 416,
-  "total": 416,
+  "passed": 526,
+  "total": 526,
   "failures": [],
   "scope": "Static local HTML, resources, release copy, language URLs, schema and image budgets. No search ranking or live deployment claim."
 }

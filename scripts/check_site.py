@@ -115,6 +115,25 @@ for route, doc in docs.items():
         check(len(panels) == 4 and not any('hidden' in attrs for attrs in panels), route + ': all exploration panels in unenhanced HTML')
         check(not any(tag == 'br' for tag, _ in doc.tags), route + ': natural heading wrapping')
 
+# The pages of the Kids app: no visitor statistics, and every path starts at the root, because the host answers /kids without the last slash too.
+for route in ('/kids/', '/kids/privacy/'):
+    doc = Document((ROOT / route.strip('/') / 'index.html').read_text())
+    check(len(doc.select('h1')) == 1, route + ': exactly one H1')
+    check(bool(doc.select('meta', name='description')), route + ': description')
+    check(doc.select('link', rel='canonical')[0]['href'] == ORIGIN + route, route + ': canonical URL')
+    check(not any('_vercel' in a.get('src', '') or 'googletagmanager' in a.get('src', '') for a in doc.select('script')), route + ': no visitor statistics')
+    ids = {a['id'] for _, a in doc.tags if 'id' in a}
+    for tag, attrs in doc.tags:
+        for url in filter(None, (attrs.get('src'), attrs.get('srcset'), attrs.get('href'), attrs.get('content') if attrs.get('property') == 'og:image' else None)):
+            if url.startswith('#'):
+                check(url[1:] in ids, route + ': anchor ' + url)
+            elif url.startswith(ORIGIN + '/') or not re.match('(https?|mailto):', url):
+                path = url.removeprefix(ORIGIN)
+                target = ROOT / path.lstrip('/')
+                check(path.startswith('/'), route + ': path from the root ' + url)
+                check((target / 'index.html' if target.is_dir() else target).is_file(), route + ': local resource ' + path)
+check(not list((ROOT / 'kids/assets').glob('*.json')), '/kids/: internal picture records stay in the Kids repository')
+
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locations = {element.text for element in sitemap.findall('.//s:loc', ns)}
